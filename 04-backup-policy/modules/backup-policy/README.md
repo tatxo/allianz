@@ -32,6 +32,11 @@ This is an assessment implementation, not a production-hardened module.
 - On the destination account: a vault policy and key policy that allow the
   source roles to copy in.
 
+## YAML values
+
+The module keeps typed Terraform inputs. The examples supply their values from
+`04-backup-policy/variables/*.yaml` and decode them with `yamldecode(file(...))`.
+
 ## Usage
 
 Frankfurt ([full example](../../examples/prod-frankfurt/main.tf)):

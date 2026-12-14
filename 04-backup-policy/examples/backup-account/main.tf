@@ -17,7 +17,7 @@ provider "aws" {
 }
 
 locals {
-  config = yamldecode(file("${path.module}/../../../variables/backup-account.yaml"))
+  config = yamldecode(file("${path.module}/../../variables/backup-account.yaml"))
 }
 
 module "backup_account" {

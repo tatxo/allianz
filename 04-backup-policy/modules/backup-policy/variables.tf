@@ -19,6 +19,7 @@ variable "backup_rules" {
     schedule     = "cron(0 5 * * ? *)"
     delete_after = 35
   }]
+  nullable = false
 
   validation {
     condition     = length(var.backup_rules) > 0
@@ -34,6 +35,7 @@ variable "selection_tags" {
     ToBackup = "true"
     Owner    = "owner@eulerhermes.com"
   }
+  nullable = false
 
   validation {
     condition     = length(var.selection_tags) > 0

@@ -10,10 +10,31 @@ configurations under `examples/`.
 04-backup-policy/
 ├── modules/
 │   └── backup-policy/        reusable module
-└── examples/
-    ├── prod-frankfurt/       PROD plan, vault and copies
-    ├── prod-ireland/         PROD plan, vault and copies
-    └── backup-account/       locked receive-only vault
+├── examples/
+│   ├── prod-frankfurt/       PROD plan, vault and copies
+│   ├── prod-ireland/         PROD plan, vault and copies
+│   └── backup-account/       locked receive-only vault
+└── variables/
+    ├── prod-frankfurt.yaml   YAML values for each example
+    ├── prod-ireland.yaml
+    └── backup-account.yaml
+```
+
+## YAML configuration
+
+Each example reads its values from `04-backup-policy/variables/`:
+
+- `variables/prod-frankfurt.yaml`
+- `variables/prod-ireland.yaml`
+- `variables/backup-account.yaml`
+
+Terraform still defines the typed inputs in the module; the YAML files only
+supply values. The examples load them with:
+
+```hcl
+locals {
+  config = yamldecode(file("${path.module}/../../variables/prod-frankfurt.yaml"))
+}
 ```
 
 ## Architecture

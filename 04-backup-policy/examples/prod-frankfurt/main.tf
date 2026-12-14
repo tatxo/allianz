@@ -17,7 +17,7 @@ provider "aws" {
 }
 
 locals {
-  config = yamldecode(file("${path.module}/../../../variables/prod-frankfurt.yaml"))
+  config = yamldecode(file("${path.module}/../../variables/prod-frankfurt.yaml"))
 }
 
 module "prod_frankfurt" {
