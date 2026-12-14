@@ -1,0 +1,24 @@
+name: prod-ireland
+
+backup_rules:
+  - schedule: "cron(0 5 * * ? *)"
+    delete_after: 35
+    copy_actions:
+      - destination_vault_arn: "arn:aws:backup:eu-central-1:111111111111:backup-vault:prod-frankfurt"
+        destination_kms_key_arn: "arn:aws:kms:eu-central-1:111111111111:key/00000000-0000-0000-0000-000000000003"
+        delete_after: 35
+      - destination_vault_arn: "arn:aws:backup:eu-central-1:222222222222:backup-vault:prod-central-locked"
+        destination_kms_key_arn: "arn:aws:kms:eu-central-1:222222222222:key/00000000-0000-0000-0000-000000000002"
+        delete_after: 90
+
+selection_tags:
+  ToBackup: "true"
+  Owner: "owner@eulerhermes.com"
+
+create_backup_plan: true
+vault_lock: null
+cross_account_copy_sources: []
+
+tags:
+  Environment: prod
+  ManagedBy: terraform
