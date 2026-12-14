@@ -11,14 +11,6 @@ backup_rules:
         destination_kms_key_arn: "arn:aws:kms:eu-central-1:222222222222:key/00000000-0000-0000-0000-000000000002"
         delete_after: 90
 
-selection_tags:
-  ToBackup: "true"
-  Owner: "owner@eulerhermes.com"
-
-create_backup_plan: true
-vault_lock: null
-cross_account_copy_sources: []
-
 tags:
   Environment: prod
   ManagedBy: terraform

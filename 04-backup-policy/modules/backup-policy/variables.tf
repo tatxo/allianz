@@ -33,7 +33,7 @@ variable "selection_tags" {
 
   default = {
     ToBackup = "true"
-    Owner    = "owner@eulerhermes.com"
+    Owner    = "owner@allianz-trade.com"
   }
   nullable = false
 
